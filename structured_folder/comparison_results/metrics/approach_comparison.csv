@@ -1,0 +1,3 @@
+Approach,Sampling,Aggregation,Correct,Total,Accuracy (%)
+Approach 1 — Contiguous + Mean,Random Contiguous Window,Simple Mean,197,200,98.5
+Approach 2 — Uniform Stride + CAM-Weighted,Uniform Stride (TSN-style),CAM-Weighted Mean,197,200,98.5

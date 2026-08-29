@@ -1,0 +1,300 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{Adversarial Robustness Analysis of Multimodal Audio-Visual Networks}
+
+\author{
+\IEEEauthorblockN{Hetul Kadiya}
+\IEEEauthorblockA{
+Dhirubhai Ambani University\\
+Gandhinagar, India\\
+Email: 202511026@dau.ac.in
+}
+\and
+\IEEEauthorblockN{Dr. Shruti Bhilare}
+\IEEEauthorblockA{
+Professor\\
+Dhirubhai Ambani University\\
+Gandhinagar, India
+}
+}
+
+\maketitle
+
+\begin{abstract}
+Multimodal deep learning frameworks, particularly joint audio-visual models, have significantly advanced video perception tasks by integrating concurrent streams. However, these systems exhibit vulnerabilities to adversarial manipulations targeting individual or joint modalities. This work presents a comprehensive robustness analysis of multimodal audio-visual networks under visual, acoustic, and joint adversarial attacks (FGSM, PGD, and MIM). We employ Class Activation Mapping (CAM) strategies, extending them to spatial visual (Grad-CAM) and temporal acoustic (Temporal-CAM) saliency domains to evaluate the stability of model focus under adversarial conditions. Additionally, we analyze the spatial alignment between classification-focused visual heatmaps and cross-modal sound-source localization maps. To counter adversarial perturbations, we evaluate two distinct defense strategies: (1) feature-level sparse coding reconstruction via the Iterative Shrinkage-Thresholding Algorithm (ISTA), and (2) CAM-Guided Adversarial Training, which constrains perturbations during training to highly salient regions. Our evaluations on the Audio-Visual Event (AVE) dataset reveal a critical clean-versus-robust performance trade-off, showing that while both defense mechanisms recover robustness under visual attacks, they introduce clean classification accuracy penalties.
+\end{abstract}
+
+% ====================================================
+\section{Introduction}
+
+Integrating multisensory inputs has long been recognized as a cornerstone for building robust machine perception systems. In video event recognition tasks, combining visual frames and raw audio streams allows models to resolve ambiguities that are impossible to handle using a single modality. However, recent developments in adversarial machine learning demonstrate that deep neural networks are highly sensitive to imperceptible, maliciously crafted perturbations. While unimodal robustness has been widely investigated, the vulnerability of multimodal systems under coordinate-targeted attacks remains less understood.
+
+In this work, we systematically analyze the adversarial robustness and interpretability of joint audio-visual models. We construct a multimodal event recognition model consisting of a ResNet18 visual backbone and an ANet acoustic backbone, whose extracted features are fused via concatenation and mapped to a final classification layer. We evaluate this baseline model under three gradient-based attacks: the Fast Gradient Sign Method (FGSM), Projected Gradient Descent (PGD), and the Momentum Iterative Method (MIM). The perturbations are applied selectively to the visual stream, the audio stream, or both streams simultaneously, allowing us to evaluate how corruptions propagate through the model's cross-modal fusion layer.
+
+To understand the internal decision-making process of the model under clean and adversarial inputs, we implement spatio-temporal saliency visualizers:
+\begin{itemize}
+    \item \textbf{Grad-CAM}: Highlights the 2D spatial regions in video frames that dominate classification decisions.
+    \item \textbf{Temporal-CAM}: Maps the 1D temporal conv layers of the audio branch to identify acoustic activation curves overlaid on the audio spectrogram.
+\end{itemize}
+We quantify the degradation of these saliency maps using stability metrics (Pearson correlation and Intersection-over-Union) to show how adversarial attacks break prediction pathways by actively diverting the model's focus.
+
+Furthermore, we evaluate two defense strategies designed to counter these attacks:
+\begin{enumerate}
+    \item \textbf{ISTA-Based Sparse Coding}: Reconstructs perturbed visual and audio features during testing using pre-compiled dictionaries of clean training features, filtering out unstructured noise.
+    \item \textbf{CAM-Guided Adversarial Training}: Dynamically computes Grad-CAM maps during training and concentrates adversarial perturbations on the most important classification boundaries.
+\end{enumerate}
+
+The remainder of this paper is structured as follows. Section II defines the mathematical formulation of our model, attacks, and defenses. Section III presents the experimental details and evaluations on the AVE dataset. Section IV compares the defense mechanisms, and Section V concludes the work.
+
+% ====================================================
+\section{Methodology}
+
+The proposed framework integrates feature extraction, multimodal fusion, adversarial attack generation, and saliency-guided defenses. The overall architecture is illustrated in Fig.~\ref{fig:overall_architecture}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{overall_framework_architecture.png}
+\caption{System architecture of the multimodal audio-visual network, illustrating the feature extraction backbones, joint concatenation fusion, adversarial attack pathways, and the optional sparse coding and CAM-guided training defense blocks.}
+\label{fig:overall_architecture}
+\end{figure}
+
+\subsection{Multimodal Audio-Visual Network}
+
+Let a video sample contain a visual frame $X_v \in \mathbb{R}^{3 \times H \times W}$ and a raw audio waveform $X_a \in \mathbb{R}^{1 \times L}$. The visual feature extractor (ResNet18) and acoustic feature extractor (ANet) yield feature representations $f_v$ and $f_a$ respectively:
+\begin{equation}
+f_v = \text{ResNet18}(X_v) \in \mathbb{R}^{512}
+\end{equation}
+\begin{equation}
+f_a = \text{ANet}(X_a) \in \mathbb{R}^{512}
+\end{equation}
+
+These unimodal features are fused using vector concatenation:
+\begin{equation}
+f = [f_v, f_a] \in \mathbb{R}^{1024}
+\end{equation}
+
+The fused feature vector is passed to the fully connected classifier layer to compute the logit scores for $C$ classes:
+\begin{equation}
+y = W_c f + b_c \in \mathbb{R}^{C}
+\end{equation}
+where $W_c \in \mathbb{R}^{C \times 1024}$ and $b_c \in \mathbb{R}^{C}$ are the weights and biases of the classifier.
+
+\subsection{Multimodal Adversarial Attacks}
+
+The adversarial attacks generate perturbations to maximize the cross-entropy classification loss $\mathcal{L}(y, y_{gt})$ under a constraint budget $\epsilon$:
+
+\subsubsection{Fast Gradient Sign Method (FGSM)}
+The single-step adversarial inputs are defined as:
+\begin{equation}
+X_v^{adv} = X_v + \epsilon_v \cdot \text{sign}\left(\nabla_{X_v} \mathcal{L}(y, y_{gt})\right)
+\end{equation}
+\begin{equation}
+X_a^{adv} = X_a + \epsilon_a \cdot \text{sign}\left(\nabla_{X_a} \mathcal{L}(y, y_{gt})\right)
+\end{equation}
+
+\subsubsection{Projected Gradient Descent (PGD)}
+PGD generates adversarial samples iteratively over $T$ steps with a step size $\alpha = \epsilon/8$:
+\begin{equation}
+X^{(t+1)} = \Pi_{X + \mathcal{S}} \left( X^{(t)} + \alpha \cdot \text{sign}\left(\nabla_{X^{(t)}} \mathcal{L}\right) \right)
+\end{equation}
+where $\mathcal{S}$ represents the perturbation bound ($-\epsilon, \epsilon$), and $\Pi$ projects the updated tensor back into the valid input domain.
+
+\subsubsection{Momentum Iterative Method (MIM)}
+MIM integrates a momentum factor $\mu$ to accumulate gradients across steps:
+\begin{equation}
+g^{(t+1)} = \mu \cdot g^{(t)} + \frac{\nabla_{X^{(t)}} \mathcal{L}}{\|\nabla_{X^{(t)}} \mathcal{L}\|_1}
+\end{equation}
+\begin{equation}
+X^{(t+1)} = \Pi_{X + \mathcal{S}} \left( X^{(t)} + \alpha \cdot \text{sign}\left(g^{(t+1)}\right) \right)
+\end{equation}
+
+\subsection{Interpretability and Modality Saliency Map}
+
+To evaluate model focus, we extract Grad-CAM for the visual branch and Temporal-CAM for the audio branch.
+
+\subsubsection{Grad-CAM (Visual)}
+Grad-CAM maps the gradients of the score for class $c$ (with respect to feature map activations $A^k$ of the final conv layer of ResNet18):
+\begin{equation}
+\alpha_k^c = \frac{1}{H \times W} \sum_{i=1}^{H} \sum_{j=1}^{W} \frac{\partial y^c}{\partial A_{i,j}^k}
+\end{equation}
+\begin{equation}
+L_{\text{Grad-CAM}}^c = \text{ReLU}\left( \sum_k \alpha_k^c A^k \right)
+\end{equation}
+
+\subsubsection{Temporal-CAM (Audio)}
+For the 1D CNN audio branch, we compute 1D acoustic temporal weights mapping back to the final convolutional layer activations $B^k(t)$ of length $T$:
+\begin{equation}
+\beta_k^c = \frac{1}{T} \sum_{t=1}^{T} \frac{\partial y^c}{\partial B^k(t)}
+\end{equation}
+\begin{equation}
+L_{\text{Temporal-CAM}}^c = \text{ReLU}\left( \sum_k \beta_k^c B^k(t) \right)
+\end{equation}
+
+\subsection{ISTA-Based Sparse Coding Defense}
+
+The sparse coding defense cleanses features using visual and acoustic dictionaries ($D_v \in \mathbb{R}^{512 \times K}$, $D_a \in \mathbb{R}^{512 \times K}$) pre-compiled from clean training features. During inference, features are reconstructed by solving the sparse coding objective:
+\begin{equation}
+\min_{A_v} \|f_v - D_v A_v\|_2^2 + \lambda \|A_v\|_1
+\end{equation}
+\begin{equation}
+\min_{A_a} \|f_a - D_a A_a\|_2^2 + \lambda \|A_a\|_1
+\end{equation}
+where $\lambda$ controls sparsity. The reconstruction is solved iteratively via the Iterative Shrinkage-Thresholding Algorithm (ISTA). The update step for coefficient representation $h$ at iteration $k$ is:
+\begin{equation}
+h^{(k+1)} = \mathcal{S}_{\alpha \lambda} \left( h^{(k)} - \alpha D^T \left( D h^{(k)} - f \right) \right)
+\end{equation}
+where $\alpha$ is the step size and $\mathcal{S}_{\tau}(x) = \text{sign}(x) \max(|x| - \tau, 0)$ is the soft-thresholding shrinkage operator. The reconstructed robust features are computed as:
+\begin{equation}
+f_{\text{def}} = a \cdot (D A) + (1-a) \cdot f
+\end{equation}
+where $a$ is the mixing coefficient.
+
+\subsection{CAM-Guided Adversarial Training}
+
+In CAM-Guided Adversarial Training, we generate a binary spatial mask $M_v$ by thresholding the Grad-CAM saliency map $L_{\text{Grad-CAM}}^c$ at threshold $\tau$:
+\begin{equation}
+M_v(i,j) = \begin{cases} 1, & L_{\text{Grad-CAM}}^c(i,j) \ge \tau \\ 0, & \text{otherwise} \end{cases}
+\end{equation}
+
+Adversarial perturbations during training are masked so that only salient visual regions are perturbed:
+\begin{equation}
+X_v^{\text{CAM-adv}} = X_v + M_v \odot \eta
+\end{equation}
+where $\eta$ is the standard gradient-based perturbation vector. The model is trained on these constrained adversarial samples to build targeted robustness.
+
+% ====================================================
+\section{Experimental Results and Discussion}
+
+The experiments are conducted on the Audio-Visual Event (AVE) dataset, containing 4,143 video clips distributed across 28 categories. 
+
+\subsection{Baseline Training Performance}
+
+The models are trained for 5 epochs using PyTorch. We compare the joint multimodal model (Base AV model) against Unimodal Audio (✓A) and Unimodal Visual (✓V) variants. The training and validation statistics are plotted in Fig.~\ref{fig:training_curves}.
+
+\begin{figure}[h]
+\centering
+% \includegraphics[width=0.48\textwidth]{training_curves.png}
+\caption{Matplotlib visualization of the training and validation loss/accuracy curves for the Baseline AV model, Unimodal-Audio model, and Unimodal-Visual model over 5 training epochs.}
+\label{fig:training_curves}
+\end{figure}
+
+The baseline validation accuracies achieved are:
+\begin{itemize}
+    \item \textbf{Base AV model}: 72.64\%
+    \item \textbf{Unimodal Audio (✓A) model}: 30.10\%
+    \item \textbf{Unimodal Visual (✓V) model}: 63.43\%
+\end{itemize}
+This highlights that integrating visual and audio streams significantly improves recognition accuracy compared to using either modality alone.
+
+\subsection{Comparative Adversarial Evaluation}
+
+We evaluate the models under adversarial attacks with a perturbation budget of $\epsilon = 0.012$. The classification results are reported in Table~\ref{tab:table1_results}.
+
+\begin{table*}[t]
+\centering
+\caption{Table 1: Comparative Adversarial Baseline Evaluation under $\epsilon = 0.012$ on the AVE Dataset.}
+\label{tab:table1_results}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Model} & \textbf{Attack} & \textbf{✓AV (Clean)} & \textbf{✗A (Audio Attack)} & \textbf{✗V (Visual Attack)} & \textbf{✗AV (Joint)} & \textbf{Avg} & \textbf{Unimodal ✓A} & \textbf{Unimodal ✓V} \\
+\midrule
+Base AV model       & FGSM & 72.64\% & 63.18\% & 10.95\% & 10.45\% & 28.19\% & 30.10\% & 63.43\% \\
+CAM-Guided AV model & FGSM & 51.99\% & 46.27\% & 18.41\% & 17.16\% & 27.28\% & 30.10\% & 63.43\% \\
+\midrule
+Base AV model       & PGD  & 72.64\% & 57.71\% & 0.50\%  & 0.50\%  & 19.57\% & 30.10\% & 63.43\% \\
+CAM-Guided AV model & PGD  & 51.99\% & 45.52\% & 0.25\%  & 0.25\%  & 15.34\% & 30.10\% & 63.43\% \\
+\midrule
+Base AV model       & MIM  & 72.64\% & 57.21\% & 0.50\%  & 0.50\%  & 19.40\% & 30.10\% & 63.43\% \\
+CAM-Guided AV model & MIM  & 51.99\% & 45.52\% & 0.50\%  & 0.25\%  & 15.42\% & 30.10\% & 63.43\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The baseline evaluation reveals that:
+\begin{itemize}
+    \item The model is highly sensitive to visual attacks ($\epsilon_v = 0.012$), with joint accuracy dropping from 72.64\% to 10.95\% under FGSM, and down to 0.50\% under PGD/MIM.
+    \item The model is more resilient to audio-only attacks (accuracy drops to 63.18\% under FGSM), indicating a heavy classification bias towards visual features.
+\end{itemize}
+
+\subsection{Saliency Map Stability vs. Perturbation Budget $\epsilon$}
+
+We sweep $\epsilon \in [0.0, 0.05]$ to measure how adversarial noise affects visual and audio attention stability. Stability is computed using Pearson correlation ($r$) and IoU of the top 25\% salient regions. 
+
+\begin{figure}[h]
+\centering
+% \includegraphics[width=0.48\textwidth]{attack_robustness.png}
+\caption{Visual representation of classification accuracy drops alongside Grad-CAM and Temporal-CAM stability metrics (IoU and Pearson correlation) as a function of the perturbation budget $\epsilon$.}
+\label{fig:saliency_stability}
+\end{figure}
+
+As shown in Fig.~\ref{fig:saliency_stability}, both visual Grad-CAM and audio Temporal-CAM stability decay sharply with increasing $\epsilon$. This co-degradation demonstrates that gradient-based attacks successfully degrade model predictions by disrupting the spatial and temporal focal points of the modalities.
+
+\subsection{Grad-CAM vs. Sound-Source Localization Alignment}
+
+Under clean conditions, Grad-CAM maps (classification attention) and weakly-supervised sound-source-localization maps (cross-modal spatial alignment) exhibit positive correlation and spatial overlap. However, under joint attacks, the correlation drops, and the overlap decreases. This spatial divergence visually demonstrates that joint multimodal attacks decouple cross-modal spatial correspondence and classifier focus, forcing them in different, conflicting directions.
+
+% ====================================================
+\section{Defense Performance Analysis}
+
+We evaluate the defense capabilities of the feature-level \textbf{ISTA Defense} and the input-level \textbf{CAM-Guided Adversarial Training} under FGSM attacks. The comparison is summarized in Table~\ref{tab:defense_results}. The metrics include the Robustness Improvement (RI) score, defined as:
+\begin{equation}
+RI = (\text{clean\_acc} + \text{avg\_adv}) - (\text{clean\_base\_acc} + \text{avg\_base\_fgsm})
+\end{equation}
+
+\begin{table}[h]
+\centering
+\caption{Table 3: Comparative Defense Performance under FGSM ($\epsilon = 0.012$).}
+\label{tab:defense_results}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Method} & \textbf{✓AV} & \textbf{✗A} & \textbf{✗V} & \textbf{✗AV} & \textbf{Avg} & \textbf{RI} \\
+\midrule
+None (Base Model)   & 72.64\% & 63.18\% & 10.95\% & 10.45\% & 28.19\% & 0.00 \\
+ISTA Defense        & 72.64\% & 63.68\% & 5.47\%  & 4.23\%  & 24.46\% & -3.73 \\
+CAM-Guided Training & 51.99\% & 46.27\% & 18.41\% & 17.16\% & 27.28\% & -21.56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The defense results are analyzed as follows:
+\begin{itemize}
+    \item \textbf{ISTA Defense} preserves the baseline clean accuracy of 72.64\%, but fails to prevent visual attack degradation (visual accuracy drops to 5.47\%, yielding a negative RI of -3.73).
+    \item \textbf{CAM-Guided Adversarial Training} successfully increases resilience under visual attack (visual accuracy improves from 10.95\% to 18.41\%, and joint attack accuracy increases from 10.45\% to 17.16\%). However, it incurs a severe clean validation accuracy penalty, dropping from 72.64\% to 51.99\% (resulting in an RI of -21.56).
+\end{itemize}
+
+This highlights the clean-vs-robust trade-off inherent in saliency-guided adversarial training.
+
+\begin{figure}[h]
+\centering
+% \includegraphics[width=0.48\textwidth]{defense_comparison.png}
+\caption{Bar chart comparing the robustness of the standard model, the ISTA feature-reconstruction defense model, and the CAM-guided adversarial training model under unimodal and multimodal attacks.}
+\label{fig:defense_comparison}
+\end{figure}
+
+% ====================================================
+\section{Conclusion and Future Work}
+
+This paper presented an adversarial robustness analysis of joint audio-visual models. We evaluated modal vulnerabilities under FGSM, PGD, and MIM attacks and showed how perturbations degrade spatial (Grad-CAM) and temporal (Temporal-CAM) saliency alignment. 
+
+While the ISTA feature reconstruction defense maintains clean accuracy, it provides limited protection against strong visual perturbations. In contrast, CAM-Guided Adversarial Training improves robustness in attacked modalities but suffers a significant clean performance penalty.
+
+Future work will focus on:
+\begin{itemize}
+    \item Implementing adaptive dictionaries and non-linear sparse coding blocks to improve ISTA denoising.
+    \item Combining CAM-guided masking with cross-modal contrastive training to bridge the clean-versus-robust performance trade-off.
+    \item Extending the framework to multi-frame temporal video models (like 3D CNNs and Transformers).
+\end{itemize}
+
+\bibliographystyle{IEEEtran}
+\bibliography{}
+
+\end{document}

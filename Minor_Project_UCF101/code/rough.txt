@@ -1,0 +1,49 @@
+Load UCF101 video
+|
+Uniform frame sampling (k frames)
+|
+Apply adversarial attack (optional branch)
+|
+Pass frames through model
+|
+Generate CAM heatmaps
+|
+Apply CAM-based masking
+|
+Re-run model on masked frames
+|
+Aggregate frame predictions
+|
+Final video-level output
+
+
+UCF101 Dataset
+        ↓
+Video Discovery and Class Mapping
+        ↓
+Uniform Temporal Frame Sampling
+        ↓
+Frame Preprocessing and Normalization
+        ↓
+Transfer Learning using ResNet18
+        ↓
+Training and Validation
+        ↓
+Single-Video Inference
+        ↓
+Grad-CAM Generation
+        ↓
+CAM Heatmap Visualization
+        ↓
+CAM-Guided Masking
+        ↓
+FGSM Adversarial Attack
+        ↓
+Masked + Adversarial Evaluation
+        ↓
+Perceptual Metric Computation
+(PSNR, SSIM)
+        ↓
+Final Robustness Evaluation
+        ↓
+Visualization and Comparative Analysis

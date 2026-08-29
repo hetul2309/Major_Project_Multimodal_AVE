@@ -1,0 +1,5 @@
+case,predicted_class,predicted_class_name,confidence,confidence_drop,prediction_changed
+Original,0,ApplyEyeMakeup,0.9625360369682312,0.0,False
+Adversarial,3,BabyCrawling,0.6666183471679688,0.29591768980026245,True
+Important masked,33,Haircut,0.39535078406333923,0.567185252904892,True
+Important masked + adversarial,3,BabyCrawling,0.7496315836906433,0.2129044532775879,True

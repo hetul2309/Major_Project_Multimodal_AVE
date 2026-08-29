@@ -1,0 +1,39 @@
+# Ignore large media datasets (audio clips and video frame images)
+data/data/
+data/audio/
+data/frames/
+data/AVE_Dataset/
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.wav
+data/**/*.mp4
+data/**/*.zip
+data/**/*.tar
+data/**/*.tar.gz
+
+# Keep CSV annotation lists
+!data/*.csv
+!data/**/*.csv
+
+# Ignore large archives and model checkpoints
+*.zip
+*.tar
+*.gz
+*.pt
+*.pth
+*.bin
+
+# Python and Environment artifacts
+__pycache__/
+*.py[cod]
+*.class
+.ipynb_checkpoints/
+.env
+.venv
+env/
+venv/
+
+# Results / figures archives
+results/*.zip
+results_archive/

@@ -1,0 +1,2 @@
+num_classes,train_samples,val_samples,eval_videos,num_epochs,best_val_accuracy,best_epoch,acc_audio_only,acc_video_only,acc_audio_video,maivar_audio_only,maivar_video_only,maivar_audio_video,our_video_baseline
+51,5398,1328,200,5,46.8373,5,0.0,22.0,49.0,15.48,75.67,87.91,89.49

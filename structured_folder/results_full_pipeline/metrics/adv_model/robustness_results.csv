@@ -1,0 +1,5 @@
+case,predicted_class,predicted_class_name,confidence,confidence_drop,prediction_changed
+Original,33,Haircut,0.24375221133232117,0.0,False
+Adversarial,0,ApplyEyeMakeup,0.1611606478691101,0.08259156346321106,True
+Important masked,0,ApplyEyeMakeup,0.3138749301433563,-0.07012271881103516,True
+Important masked + adversarial,77,ShavingBeard,0.25386831164360046,-0.010116100311279297,True

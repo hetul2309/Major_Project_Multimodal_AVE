@@ -1,0 +1,57 @@
+# =========================================================
+# GITHUB SIZE LIMIT SAFEGUARDS (100MB max per file)
+# =========================================================
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.weights
+*.h5
+*.zip
+*.tar
+*.gz
+*.7z
+
+# =========================================================
+# DATASET MEDIA FILES (Frames, Images, Audio, Videos)
+# =========================================================
+# Minor Project UCF101 dataset (200,000+ frames)
+Minor_Project_UCF101/**/*.jpg
+Minor_Project_UCF101/**/*.jpeg
+Minor_Project_UCF101/**/*.png
+Minor_Project_UCF101/**/*.avi
+Minor_Project_UCF101/**/*.mp4
+Minor_Project_UCF101/data/
+Minor_Project_UCF101/ucf101/
+
+# Major Project AVE dataset media
+**/data/data/
+**/data/audio/
+**/data/frames/
+**/data/AVE_Dataset/
+**/data/**/*.jpg
+**/data/**/*.jpeg
+**/data/**/*.png
+**/data/**/*.wav
+**/data/**/*.mp4
+
+# Keep CSV annotation / list files
+!*.csv
+!**/*.csv
+
+# =========================================================
+# CACHE, ENVIRONMENTS, AND OS ARTIFACTS
+# =========================================================
+__pycache__/
+*.py[cod]
+*.class
+.ipynb_checkpoints/
+.env
+.venv
+env/
+venv/
+*.log
+
+# Exceeds GitHub 100MB limit
+original_structure_backup.txt
+*.pdf

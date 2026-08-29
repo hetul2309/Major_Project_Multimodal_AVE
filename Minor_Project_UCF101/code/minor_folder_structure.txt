@@ -1,0 +1,40 @@
+your-repo/
+│
+├── README.md
+├── requirements.txt
+│
+├── main.ipynb                  
+│
+├── src/
+│   ├── dataset.py              
+│   ├── model.py                
+│   ├── train.py                
+│   ├── evaluate.py             
+│   ├── gradcam.py              
+│   ├── masking.py              
+│   └── attacks.py              
+│
+├── results/
+│   ├── figures/
+│   │   ├── gradcam_overlay.png
+│   │   ├── masking_results.png
+│   │   ├── confidence_vs_cases.png
+│   │   ├── temporal_importance.png
+│   │   └── fgsm_attack.png
+│   │
+│   └── metrics/
+│       ├── robustness_results.csv
+│       └── perceptual_metrics.csv
+│
+└── paper/
+    ├── main.tex
+    └── references.bib
+
+export KAGGLE_API_TOKEN=KGAT_9789ab1f45fe908726f998f389e7d3d1
+
+next prompt 23/6 10.22 am:
+ok, so lets go as per  your suggestion that is "For aggregation, implement Weighted Averaging using CAM scores because it directly connects to the interpretability work you have already done and creates a novel contribution — you are not just doing CAM for visualization but using it to improve inference. This is a clean story for the paper.
+
+For sampling, switch to Uniform Stride Sampling because it aligns with MAiVAR and TSN, making your comparison more fair, and it is a well-justified choice you can cite directly.
+
+These two changes together are achievable quickly and produce results you can compare against your current baseline numbers. You already have 89.49% with contiguous sampling and simple averaging — seeing whether uniform sampling plus CAM-weighted aggregation improves that gives you a concrete ablation table for the paper." also you  give me an ipynb file that uses the new dataset that has around 6000 files. also it should contain 10 epochs and i am planning to do 2 training, 1 with old approach of averaging and 2nd with this new plan then i will compare the results. also you know i am pushing things on github so if it require to make python files then make them too, but this is the plan to have 2 training loops of 10 epochs each.  also tell me what to include in input of kaggle notebook. i have attached the old ipynb file for your reference.

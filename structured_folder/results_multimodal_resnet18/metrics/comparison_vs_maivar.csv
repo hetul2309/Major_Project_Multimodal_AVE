@@ -1,0 +1,4 @@
+Modality,MAiVAR (%),Ours (%),Difference
+Audio Only,15.48,0.0,-15.48
+Video Only,75.67,22.0,-53.67
+Audio + Video,87.91,49.0,-38.91

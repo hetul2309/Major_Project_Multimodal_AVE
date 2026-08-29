@@ -1,0 +1,33 @@
+Input Video
+     ↓
+Frame Extraction → Tensor
+     ↓
+Pass through I3D (get logits)
+     ↓
+Initialize X_adv = X
+     ↓
+Create Temporal Mask (K frames)
+     ↓
+-------------------------------
+LOOP:
+    ↓
+    Query I3D (logits)
+    ↓
+    Check Success
+    ↓
+    NES Gradient Estimation
+        ↓
+        +u and -u (antithetic pairs)
+        ↓
+        Loss computation
+    ↓
+    Rank Aggregation
+    ↓
+    Masked Update
+    ↓
+    Projection (ε constraint)
+    ↓
+    Identity Projection
+-------------------------------
+     ↓
+Return X_adv

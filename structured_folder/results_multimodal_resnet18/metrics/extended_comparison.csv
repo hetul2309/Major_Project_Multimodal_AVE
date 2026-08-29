@@ -1,0 +1,8 @@
+Method,Accuracy (%)
+MAiVAR Audio Only,15.48
+MAiVAR Video Only,75.67
+MAiVAR Audio + Video,87.91
+Ours ResNet18 Video Baseline,89.49
+Ours Audio Only,0.0
+Ours Video Only AV model,22.0
+Ours Audio + Video,49.0

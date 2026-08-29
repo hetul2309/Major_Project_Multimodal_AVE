@@ -1,0 +1,547 @@
+\begin{thebibliography}{10}\itemsep=-1pt
+
+\bibitem{afouras2020self}
+Triantafyllos Afouras, Andrew Owens, Joon~Son Chung, and Andrew Zisserman.
+\newblock Self-supervised learning of audio-visual objects from video.
+\newblock In {\em ECCV}, 2020.
+
+\bibitem{arandjelovic2017look}
+Relja Arandjelovic and Andrew Zisserman.
+\newblock Look, listen and learn.
+\newblock In {\em Int. Conf. Comput. Vis.}, pages 609--617, 2017.
+
+\bibitem{arandjelovic2018objects}
+Relja Arandjelovic and Andrew Zisserman.
+\newblock Objects that sound.
+\newblock In {\em Eur. Conf. Comput. Vis.}, pages 435--451, 2018.
+
+\bibitem{aytar2016soundnet}
+Yusuf Aytar, Carl Vondrick, and Antonio Torralba.
+\newblock Soundnet: Learning sound representations from unlabeled video.
+\newblock In {\em Advances in neural information processing systems}, pages
+  892--900, 2016.
+
+\bibitem{carlini2016hidden}
+Nicholas Carlini, Pratyush Mishra, Tavish Vaidya, Yuankai Zhang, Micah Sherr,
+  Clay Shields, David Wagner, and Wenchao Zhou.
+\newblock Hidden voice commands.
+\newblock In {\em 25th $\{$USENIX$\}$ Security Symposium ($\{$USENIX$\}$
+  Security 16)}, pages 513--530, 2016.
+
+\bibitem{carlini2017towards}
+Nicholas Carlini and David Wagner.
+\newblock Towards evaluating the robustness of neural networks.
+\newblock In {\em 2017 ieee symposium on security and privacy (sp)}, pages
+  39--57. IEEE, 2017.
+
+\bibitem{carlini2018audio}
+Nicholas Carlini and David Wagner.
+\newblock Audio adversarial examples: Targeted attacks on speech-to-text.
+\newblock In {\em 2018 IEEE Security and Privacy Workshops (SPW)}, pages 1--7.
+  IEEE, 2018.
+
+\bibitem{carreira2017quo}
+Joao Carreira and Andrew Zisserman.
+\newblock Quo vadis, action recognition? a new model and the kinetics dataset.
+\newblock In {\em IEEE Conf. Comput. Vis. Pattern Recog.}, pages 6299--6308,
+  2017.
+
+\bibitem{chen2019soundspaces}
+Changan Chen, Unnat Jain, Carl Schissler, Sebastia Vicenc, Amengual Gari, Ziad
+  Al-Halah, Vamsi~Krishna Ithapu, Philip Robinson, and Kristen Grauman.
+\newblock Soundspaces: Audio-visual navigation in 3d environments.
+\newblock In {\em Eur. Conf. Comput. Vis.}, 2020.
+
+\bibitem{chen2018lip}
+Lele Chen, Zhiheng Li, Ross K~Maddox, Zhiyao Duan, and Chenliang Xu.
+\newblock Lip movements generation at a glance.
+\newblock In {\em Proceedings of the European Conference on Computer Vision
+  (ECCV)}, pages 520--535, 2018.
+
+\bibitem{chen2019hierarchical}
+Lele Chen, Ross~K Maddox, Zhiyao Duan, and Chenliang Xu.
+\newblock Hierarchical cross-modal talking face generation with dynamic
+  pixel-wise loss.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 7832--7841, 2019.
+
+\bibitem{chen2017deep}
+Lele Chen, Sudhanshu Srivastava, Zhiyao Duan, and Chenliang Xu.
+\newblock Deep cross-modal audio-visual generation.
+\newblock In {\em Proceedings of the on Thematic Workshops of ACM Multimedia
+  2017}, pages 349--357, 2017.
+
+\bibitem{chung2017you}
+Joon~Son Chung, Amir Jamaludin, and Andrew Zisserman.
+\newblock You said that?
+\newblock {\em arXiv preprint arXiv:1705.02966}, 2017.
+
+\bibitem{chung2017lip}
+Joon~Son Chung, Andrew Senior, Oriol Vinyals, and Andrew Zisserman.
+\newblock Lip reading sentences in the wild.
+\newblock In {\em IEEE Conf. Comput. Vis. Pattern Recog.}, pages 3444--3453.
+  IEEE, 2017.
+
+\bibitem{chung2016lip}
+Joon~Son Chung and Andrew Zisserman.
+\newblock Lip reading in the wild.
+\newblock In {\em Asian Conference on Computer Vision}, pages 87--103.
+  Springer, 2016.
+
+\bibitem{de1994learning}
+Virginia~R de Sa.
+\newblock Learning classification with unlabeled data.
+\newblock In {\em NIPS}, pages 112--119, 1994.
+
+\bibitem{dong2018boosting}
+Yinpeng Dong, Fangzhou Liao, Tianyu Pang, Hang Su, Jun Zhu, Xiaolin Hu, and
+  Jianguo Li.
+\newblock Boosting adversarial attacks with momentum.
+\newblock In {\em IEEE Conf. Comput. Vis. Pattern Recog.}, pages 9185--9193,
+  2018.
+
+\bibitem{dorr2020towards}
+Tom D{\"o}rr, Karla Markert, Nicolas~M M{\"u}ller, and Konstantin
+  B{\"o}ttinger.
+\newblock Towards resistant audio adversarial examples.
+\newblock In {\em Proceedings of the 1st ACM Workshop on Security and Privacy
+  on Artificial Intelligence}, pages 3--10, 2020.
+
+\bibitem{elad2006image}
+Michael Elad and Michal Aharon.
+\newblock Image denoising via sparse and redundant representations over learned
+  dictionaries.
+\newblock {\em IEEE Transactions on Image processing}, 15(12):3736--3745, 2006.
+
+\bibitem{ephrat2018looking}
+Ariel Ephrat, Inbar Mosseri, Oran Lang, Tali Dekel, Kevin Wilson, Avinatan
+  Hassidim, William~T Freeman, and Michael Rubinstein.
+\newblock Looking to listen at the cocktail party: A speaker-independent
+  audio-visual model for speech separation.
+\newblock {\em TOG}, 2018.
+
+\bibitem{gan2020foley}
+Chuang Gan, Deng Huang, Peihao Chen, Joshua~B Tenenbaum, and Antonio Torralba.
+\newblock Foley music: Learning to generate music from videos.
+\newblock In {\em Eur. Conf. Comput. Vis.}, 2020.
+
+\bibitem{gan2020music}
+Chuang Gan, Deng Huang, Hang Zhao, Joshua~B Tenenbaum, and Antonio Torralba.
+\newblock Music gesture for visual sound separation.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 10478--10487, 2020.
+
+\bibitem{gan2020look}
+Chuang Gan, Yiwei Zhang, Jiajun Wu, Boqing Gong, and Joshua~B Tenenbaum.
+\newblock Look, listen, and act: Towards audio-visual embodied navigation.
+\newblock In {\em 2020 IEEE International Conference on Robotics and Automation
+  (ICRA)}, pages 9701--9707. IEEE, 2020.
+
+\bibitem{gao2020visualechoes}
+Ruohan Gao, Changan Chen, Ziad Al-Halah, Carl Schissler, and Kristen Grauman.
+\newblock Visualechoes: Spatial image representation learning through
+  echolocation.
+\newblock {\em arXiv preprint arXiv:2005.01616}, 2020.
+
+\bibitem{gao2018learning}
+Ruohan Gao, Rogerio Feris, and Kristen Grauman.
+\newblock Learning to separate object sounds by watching unlabeled video.
+\newblock In {\em Proceedings of the European Conference on Computer Vision
+  (ECCV)}, pages 35--53, 2018.
+
+\bibitem{gao20192}
+Ruohan Gao and Kristen Grauman.
+\newblock 2.5 d visual sound.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 324--333, 2019.
+
+\bibitem{gao2019co}
+Ruohan Gao and Kristen Grauman.
+\newblock Co-separating sounds of visual objects.
+\newblock In {\em ICCV}, 2019.
+
+\bibitem{gao2019listentolook}
+Ruohan Gao, Tae-Hyun Oh, Kristen Grauman, and Lorenzo Torresani.
+\newblock Listen to look: Action recognition by previewing audio.
+\newblock {\em arXiv preprint arXiv:1912.04487}, 2019.
+
+\bibitem{gick2009aero}
+Bryan Gick and Donald Derrick.
+\newblock Aero-tactile integration in speech perception.
+\newblock {\em Nature}, 462(7272):502--504, 2009.
+
+\bibitem{goodfellow2014explaining}
+Ian~J Goodfellow, Jonathon Shlens, and Christian Szegedy.
+\newblock Explaining and harnessing adversarial examples.
+\newblock {\em arXiv preprint arXiv:1412.6572}, 2014.
+
+\bibitem{gregor2010learning}
+Karol Gregor and Yann LeCun.
+\newblock Learning fast approximations of sparse coding.
+\newblock In {\em Proceedings of the 27th international conference on
+  international conference on machine learning}, pages 399--406, 2010.
+
+\bibitem{guo2017countering}
+Chuan Guo, Mayank Rana, Moustapha Cisse, and Laurens Van Der~Maaten.
+\newblock Countering adversarial images using input transformations.
+\newblock {\em arXiv preprint arXiv:1711.00117}, 2017.
+
+\bibitem{he2016deep}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock In {\em IEEE Conf. Comput. Vis. Pattern Recog.}, pages 770--778,
+  2016.
+
+\bibitem{hershey2000audio}
+John~R Hershey and Javier~R Movellan.
+\newblock Audio vision: Using audio-visual synchrony to locate sounds.
+\newblock In {\em Advances in neural information processing systems}, pages
+  813--819, 2000.
+
+\bibitem{hu2019deep}
+Di Hu, Feiping Nie, and Xuelong Li.
+\newblock Deep multimodal clustering for unsupervised audiovisual learning.
+\newblock In {\em IEEE Conf. Comput. Vis. Pattern Recog.}, pages 9248--9257,
+  2019.
+
+\bibitem{hu2020discriminative}
+Di Hu, Rui Qian, Minyue Jiang, Xiao Tan, Shilei Wen, Errui Ding, Weiyao Lin,
+  and Dejing Dou.
+\newblock Discriminative sounding objects localization via self-supervised
+  audiovisual matching.
+\newblock In {\em Advances in Neural Information Processing Systems}, 2020.
+
+\bibitem{kazakos2019epic}
+Evangelos Kazakos, Arsha Nagrani, Andrew Zisserman, and Dima Damen.
+\newblock Epic-fusion: Audio-visual temporal binding for egocentric action
+  recognition.
+\newblock In {\em Proceedings of the IEEE International Conference on Computer
+  Vision}, pages 5492--5501, 2019.
+
+\bibitem{kidron2005pixels}
+Einat Kidron, Yoav~Y Schechner, and Michael Elad.
+\newblock Pixels that sound.
+\newblock In {\em 2005 IEEE Computer Society Conference on Computer Vision and
+  Pattern Recognition (CVPR'05)}, volume~1, pages 88--95. IEEE, 2005.
+
+\bibitem{kiela2018efficient}
+Douwe Kiela, Edouard Grave, Armand Joulin, and Tomas Mikolov.
+\newblock Efficient large-scale multi-modal classification.
+\newblock In {\em AAAI}, 2018.
+
+\bibitem{korbar2018cooperative}
+Bruno Korbar, Du Tran, and Lorenzo Torresani.
+\newblock Cooperative learning of audio and video models from self-supervised
+  synchronization.
+\newblock In {\em Advances in Neural Information Processing Systems}, pages
+  7763--7774, 2018.
+
+\bibitem{kurakin2016adversarial}
+Alexey Kurakin, Ian Goodfellow, and Samy Bengio.
+\newblock Adversarial machine learning at scale.
+\newblock {\em arXiv preprint arXiv:1611.01236}, 2016.
+
+\bibitem{lin2019dual}
+Yan-Bo Lin, Yu-Jhe Li, and Yu-Chiang~Frank Wang.
+\newblock Dual-modality seq2seq network for audio-visual event localization.
+\newblock In {\em ICASSP 2019-2019 IEEE International Conference on Acoustics,
+  Speech and Signal Processing (ICASSP)}, pages 2002--2006. IEEE, 2019.
+
+\bibitem{ma2019detecting}
+Pingchuan Ma, Stavros Petridis, and Maja Pantic.
+\newblock Detecting adversarial attacks on audio-visual speech recognition.
+\newblock {\em arXiv preprint arXiv:1912.08639}, 2019.
+
+\bibitem{maaten2008visualizing}
+Laurens van~der Maaten and Geoffrey Hinton.
+\newblock Visualizing data using t-sne.
+\newblock {\em Journal of machine learning research}, 9(Nov):2579--2605, 2008.
+
+\bibitem{madry2017towards}
+Aleksander Madry, Aleksandar Makelov, Ludwig Schmidt, Dimitris Tsipras, and
+  Adrian Vladu.
+\newblock Towards deep learning models resistant to adversarial attacks.
+\newblock {\em arXiv preprint arXiv:1706.06083}, 2017.
+
+\bibitem{mcgurk1976hearing}
+Harry McGurk and John MacDonald.
+\newblock Hearing lips and seeing voices.
+\newblock {\em Nature}, 264(5588):746--748, 1976.
+
+\bibitem{miyato2015distributional}
+Takeru Miyato, Shin-ichi Maeda, Masanori Koyama, Ken Nakae, and Shin Ishii.
+\newblock Distributional smoothing with virtual adversarial training.
+\newblock {\em arXiv preprint arXiv:1507.00677}, 2015.
+
+\bibitem{moosavi2016deepfool}
+Seyed-Mohsen Moosavi-Dezfooli, Alhussein Fawzi, and Pascal Frossard.
+\newblock Deepfool: a simple and accurate method to fool deep neural networks.
+\newblock In {\em Proceedings of the IEEE conference on computer vision and
+  pattern recognition}, pages 2574--2582, 2016.
+
+\bibitem{morrone2020audio}
+Giovanni Morrone, Daniel Michelsanti, Zheng-Hua Tan, and Jesper Jensen.
+\newblock Audio-visual speech inpainting with deep learning.
+\newblock {\em arXiv preprint arXiv:2010.04556}, 2020.
+
+\bibitem{murray2011neural}
+Micah~M Murray and Mark~T Wallace.
+\newblock {\em The neural bases of multisensory processes}.
+\newblock CRC Press, 2011.
+
+\bibitem{mustafa2019adversarial}
+Aamir Mustafa, Salman Khan, Munawar Hayat, Roland Goecke, Jianbing Shen, and
+  Ling Shao.
+\newblock Adversarial defense by restricting the hidden space of deep neural
+  networks.
+\newblock In {\em Int. Conf. Comput. Vis.}, pages 3385--3394, 2019.
+
+\bibitem{ngiam2011multimodal}
+Jiquan Ngiam, Aditya Khosla, Mingyu Kim, Juhan Nam, Honglak Lee, and Andrew~Y
+  Ng.
+\newblock Multimodal deep learning.
+\newblock In {\em ICML}, 2011.
+
+\bibitem{owens2018audio}
+Andrew Owens and Alexei~A Efros.
+\newblock Audio-visual scene analysis with self-supervised multisensory
+  features.
+\newblock {\em European Conference on Computer Vision (ECCV)}, 2018.
+
+\bibitem{owens2016ambient}
+Andrew Owens, Jiajun Wu, Josh~H McDermott, William~T Freeman, and Antonio
+  Torralba.
+\newblock Ambient sound provides supervision for visual learning.
+\newblock In {\em Eur. Conf. Comput. Vis.}, pages 801--816. Springer, 2016.
+
+\bibitem{pang2019rethinking}
+Tianyu Pang, Kun Xu, Yinpeng Dong, Chao Du, Ning Chen, and Jun Zhu.
+\newblock Rethinking softmax cross-entropy loss for adversarial robustness.
+\newblock {\em arXiv preprint arXiv:1905.10626}, 2019.
+
+\bibitem{papernot2016limitations}
+Nicolas Papernot, Patrick McDaniel, Somesh Jha, Matt Fredrikson, Z~Berkay
+  Celik, and Ananthram Swami.
+\newblock The limitations of deep learning in adversarial settings.
+\newblock In {\em 2016 IEEE European symposium on security and privacy
+  (EuroS\&P)}, pages 372--387. IEEE, 2016.
+
+\bibitem{perez2017film}
+Ethan Perez, Florian Strub, Harm De~Vries, Vincent Dumoulin, and Aaron
+  Courville.
+\newblock Film: Visual reasoning with a general conditioning layer.
+\newblock In {\em AAAI}, 2018.
+
+\bibitem{petridis2017end}
+Stavros Petridis, Yujiang Wang, Zuwei Li, and Maja Pantic.
+\newblock End-to-end multi-view lipreading.
+\newblock {\em arXiv preprint arXiv:1709.00443}, 2017.
+
+\bibitem{qian2020multiple}
+Rui Qian, Di Hu, Heinrich Dinkel, Mengyue Wu, Ning Xu, and Weiyao Lin.
+\newblock Multiple sound sources localization from coarse to fine.
+\newblock In {\em Proceedings of the European Conference on Computer Vision
+  (ECCV)}, 2020.
+
+\bibitem{qin2019imperceptible}
+Yao Qin, Nicholas Carlini, Garrison Cottrell, Ian Goodfellow, and Colin Raffel.
+\newblock Imperceptible, robust, and targeted adversarial examples for
+  automatic speech recognition.
+\newblock In {\em International Conference on Machine Learning}, pages
+  5231--5240. PMLR, 2019.
+
+\bibitem{ramaswamy2020makes}
+Janani Ramaswamy.
+\newblock What makes the sound?: A dual-modality interacting network for
+  audio-visual event localization.
+\newblock In {\em ICASSP}, pages 4372--4376. IEEE, 2020.
+
+\bibitem{ramaswamy2020see}
+Janani Ramaswamy and Sukhendu Das.
+\newblock See the sound, hear the pixels.
+\newblock In {\em The IEEE Winter Conference on Applications of Computer
+  Vision}, pages 2970--2979, 2020.
+
+\bibitem{rouditchenko2019self}
+Andrew Rouditchenko, Hang Zhao, Chuang Gan, Josh McDermott, and Antonio
+  Torralba.
+\newblock Self-supervised audio-visual co-segmentation.
+\newblock In {\em ICASSP 2019-2019 IEEE International Conference on Acoustics,
+  Speech and Signal Processing (ICASSP)}, pages 2357--2361. IEEE, 2019.
+
+\bibitem{senocak2018learning}
+Arda Senocak, Tae-Hyun Oh, Junsik Kim, Ming-Hsuan Yang, and In So~Kweon.
+\newblock Learning to localize sound source in visual scenes.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 4358--4366, 2018.
+
+\bibitem{song2017poster}
+Liwei Song and Prateek Mittal.
+\newblock Poster: Inaudible voice commands.
+\newblock In {\em Proceedings of the 2017 ACM SIGSAC Conference on Computer and
+  Communications Security}, pages 2583--2585, 2017.
+
+\bibitem{sumby1954visual}
+William~H Sumby and Irwin Pollack.
+\newblock Visual contribution to speech intelligibility in noise.
+\newblock {\em The journal of the acoustical society of america},
+  26(2):212--215, 1954.
+
+\bibitem{sun2019adversarial}
+Bo Sun, Nian-hsuan Tsai, Fangchen Liu, Ronald Yu, and Hao Su.
+\newblock Adversarial defense by stratified convolutional sparse coding.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 11447--11456, 2019.
+
+\bibitem{szegedy2013intriguing}
+Christian Szegedy, Wojciech Zaremba, Ilya Sutskever, Joan Bruna, Dumitru Erhan,
+  Ian Goodfellow, and Rob Fergus.
+\newblock Intriguing properties of neural networks.
+\newblock {\em arXiv preprint arXiv:1312.6199}, 2013.
+
+\bibitem{Tian2021cyclic}
+Yapeng Tian, Di Hu, and Chenliang Xu.
+\newblock Cyclic co-learning of sounding object visual grounding and sound
+  separation.
+\newblock In {\em IEEE Conf. Comput. Vis. Pattern Recog.}, 2021.
+
+\bibitem{tian2020unified}
+Yapeng Tian, Dingzeyu Li, and Chenliang Xu.
+\newblock Unified multisensory perception: weakly-supervised audio-visual video
+  parsing.
+\newblock In {\em Eur. Conf. Comput. Vis.}, 2020.
+
+\bibitem{tian2018audio}
+Yapeng Tian, Jing Shi, Bochen Li, Zhiyao Duan, and Chenliang Xu.
+\newblock Audio-visual event localization in unconstrained videos.
+\newblock In {\em Proceedings of the European Conference on Computer Vision
+  (ECCV)}, pages 247--263, 2018.
+
+\bibitem{tibshirani1996regression}
+Robert Tibshirani.
+\newblock Regression shrinkage and selection via the lasso.
+\newblock {\em Journal of the Royal Statistical Society: Series B
+  (Methodological)}, 58(1):267--288, 1996.
+
+\bibitem{tramer2017ensemble}
+Florian Tram{\`e}r, Alexey Kurakin, Nicolas Papernot, Ian Goodfellow, Dan
+  Boneh, and Patrick McDaniel.
+\newblock Ensemble adversarial training: Attacks and defenses.
+\newblock {\em arXiv preprint arXiv:1705.07204}, 2017.
+
+\bibitem{vasudevan2020semantic}
+Arun~Balajee Vasudevan, Dengxin Dai, and Luc Van~Gool.
+\newblock Semantic object prediction and spatial sound super-resolution with
+  binaural sounds.
+\newblock {\em arXiv preprint arXiv:2003.04210}, 2020.
+
+\bibitem{von2012multisensory}
+Katharina von Kriegstein.
+\newblock A multisensory perspective on human auditory communication.
+\newblock {\em The neural bases of multisensory processes}, pages 683--702,
+  2012.
+
+\bibitem{wang2020makes}
+Weiyao Wang, Du Tran, and Matt Feiszli.
+\newblock What makes training multi-modal classification networks hard?
+\newblock In {\em IEEE Conf. Comput. Vis. Pattern Recog.}, pages 12695--12705,
+  2020.
+
+\bibitem{wu2019DAM}
+Yu Wu, Linchao Zhu, Yan Yan, and Yi Yang.
+\newblock Dual attention matching for audio-visual event localization.
+\newblock In {\em Proceedings of the IEEE International Conference on Computer
+  Vision (ICCV)}, 2019.
+
+\bibitem{xiao2020audiovisual}
+Fanyi Xiao, Yong~Jae Lee, Kristen Grauman, Jitendra Malik, and Christoph
+  Feichtenhofer.
+\newblock Audiovisual slowfast networks for video recognition.
+\newblock {\em arXiv preprint arXiv:2001.08740}, 2020.
+
+\bibitem{xie2017mitigating}
+Cihang Xie, Jianyu Wang, Zhishuai Zhang, Zhou Ren, and Alan Yuille.
+\newblock Mitigating adversarial effects through randomization.
+\newblock {\em arXiv preprint arXiv:1711.01991}, 2017.
+
+\bibitem{xie2019improving}
+Cihang Xie, Zhishuai Zhang, Yuyin Zhou, Song Bai, Jianyu Wang, Zhou Ren, and
+  Alan~L Yuille.
+\newblock Improving transferability of adversarial examples with input
+  diversity.
+\newblock In {\em IEEE Conf. Comput. Vis. Pattern Recog.}, pages 2730--2739,
+  2019.
+
+\bibitem{xu2019recursive}
+Xudong Xu, Bo Dai, and Dahua Lin.
+\newblock Recursive visual sound separation using minus-plus net.
+\newblock In {\em Proceedings of the IEEE International Conference on Computer
+  Vision}, pages 882--891, 2019.
+
+\bibitem{Xu2021visual}
+Xudong Xu, Hang Zhou, Ziwei Liu, Bo Dai, Xiaogang Wang, and Dahua Lin.
+\newblock Visually informed binaural audio generation without binaural audios.
+\newblock In {\em IEEE Conf. Comput. Vis. Pattern Recog.}, 2021.
+
+\bibitem{yang2010image}
+Jianchao Yang, John Wright, Thomas~S Huang, and Yi Ma.
+\newblock Image super-resolution via sparse representation.
+\newblock {\em IEEE transactions on image processing}, 19(11):2861--2873, 2010.
+
+\bibitem{yang2018characterizing}
+Zhuolin Yang, Bo Li, Pin-Yu Chen, and Dawn Song.
+\newblock Characterizing audio adversarial examples using temporal dependency.
+\newblock {\em arXiv preprint arXiv:1809.10875}, 2018.
+
+\bibitem{zhang2017dolphinattack}
+Guoming Zhang, Chen Yan, Xiaoyu Ji, Tianchen Zhang, Taimin Zhang, and Wenyuan
+  Xu.
+\newblock Dolphinattack: Inaudible voice commands.
+\newblock In {\em Proceedings of the 2017 ACM SIGSAC Conference on Computer and
+  Communications Security}, pages 103--117, 2017.
+
+\bibitem{zhao2019sound}
+Hang Zhao, Chuang Gan, Wei-Chiu Ma, and Antonio Torralba.
+\newblock The sound of motions.
+\newblock In {\em Proceedings of the IEEE International Conference on Computer
+  Vision}, pages 1735--1744, 2019.
+
+\bibitem{zhao2018sound}
+Hang Zhao, Chuang Gan, Andrew Rouditchenko, Carl Vondrick, Josh McDermott, and
+  Antonio Torralba.
+\newblock The sound of pixels.
+\newblock In {\em ECCV}, 2018.
+
+\bibitem{zhou2019talking}
+Hang Zhou, Yu Liu, Ziwei Liu, Ping Luo, and Xiaogang Wang.
+\newblock Talking face generation by adversarially disentangled audio-visual
+  representation.
+\newblock In {\em Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~33, pages 9299--9306, 2019.
+
+\bibitem{zhou2019vision}
+Hang Zhou, Ziwei Liu, Xudong Xu, Ping Luo, and Xiaogang Wang.
+\newblock Vision-infused deep audio inpainting.
+\newblock In {\em Int. Conf. Comput. Vis.}, pages 283--292, 2019.
+
+\bibitem{Zhou2021pose}
+Hang Zhou, Yasheng Sun, Wu Wayne, Chen~Change Loy, Xiaogang Wang, and Liu
+  Ziwei.
+\newblock Pose-controllable talking face generation by implicitly modularized
+  audio-visual representation.
+\newblock In {\em IEEE Conf. Comput. Vis. Pattern Recog.}, 2021.
+
+\bibitem{zhou2020sep}
+Hang Zhou, Xudong Xu, Dahua Lin, Xiaogang Wang, and Ziwei Liu.
+\newblock Sep-stereo: Visually guided stereophonic audio generation by
+  associating source separation.
+\newblock In {\em European Conference on Computer Vision}, pages 52--69.
+  Springer, 2020.
+
+\bibitem{zhou2018visual}
+Yipin Zhou, Zhaowen Wang, Chen Fang, Trung Bui, and Tamara~L Berg.
+\newblock Visual to sound: Generating natural sound for videos in the wild.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 3550--3558, 2018.
+
+\end{thebibliography}
