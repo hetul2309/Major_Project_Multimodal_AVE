@@ -25,6 +25,7 @@ Minor_Project_UCF101/data/
 Minor_Project_UCF101/ucf101/
 
 # Major Project AVE dataset media
+**/ave_preprocessed_dataset/
 **/data/data/
 **/data/audio/
 **/data/frames/
@@ -34,6 +35,8 @@ Minor_Project_UCF101/ucf101/
 **/data/**/*.png
 **/data/**/*.wav
 **/data/**/*.mp4
+**/models/
+major_env/
 
 # Keep CSV annotation / list files
 !*.csv

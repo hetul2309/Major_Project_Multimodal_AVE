@@ -1,4 +1,6 @@
 # Ignore large media datasets (audio clips and video frame images)
+ave_preprocessed_dataset/
+models/
 data/data/
 data/audio/
 data/frames/
