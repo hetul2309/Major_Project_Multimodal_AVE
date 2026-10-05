@@ -1,6 +1,7 @@
 # Ignore large media datasets (audio clips and video frame images)
 ave_preprocessed_dataset/
-models/
+/models/
+!Flow_Matching_in_Latent_Space/models/
 data/data/
 data/audio/
 data/frames/

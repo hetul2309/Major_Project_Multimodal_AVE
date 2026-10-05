@@ -1,4 +1,4 @@
-# =========================================================
+﻿# =========================================================
 # GITHUB SIZE LIMIT SAFEGUARDS (100MB max per file)
 # =========================================================
 *.ckpt
@@ -58,3 +58,24 @@ venv/
 # Exceeds GitHub 100MB limit
 original_structure_backup.txt
 Minor_Project_UCF101/docs/Dhaval_Panchal_Minor.pdf
+
+# =========================================================
+# FLOW MATCHING IN LATENT SPACE (LFM) — VinAIResearch/LFM
+# =========================================================
+# Training outputs - large model checkpoints and experiment state
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/saved_info/
+# Generated samples and real-image dumps for FID
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/real_samples/
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/outputs/
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/samples_*/
+# LMDB dataset files (binary, very large)
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/**/*.lmdb
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/**/celeba-lmdb/
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/**/train.lmdb
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/**/validation.lmdb
+# Wandb / accelerate run artifacts
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/wandb/
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/.accelerate/
+# Compiled assets (binary large images/videos)
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/assets/*.gif
+Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/assets/*.mp4
