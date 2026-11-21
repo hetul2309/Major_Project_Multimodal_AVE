@@ -1,0 +1,64 @@
+{
+  "SOURCE_MODEL": "resnet50",
+  "TARGETS": [
+    "vgg19",
+    "resnet50",
+    "densenet161",
+    "efficientnet_b7",
+    "vit_b16",
+    "swin_b",
+    "deit_b",
+    "visformer_s"
+  ],
+  "N_IMAGES": 500,
+  "NUM_STEPS": 15,
+  "PGD_ITERS": 10,
+  "EPS": 0.16,
+  "ETA_FRAC": 0.25,
+  "LOOKAHEAD_W": 0.3,
+  "T_START": 0.95,
+  "FLOW_CLASS_MODE": "null",
+  "USE_FP16": true,
+  "SEED": 0,
+  "SIT_COMMIT": "cbde832a40b153ccc79603412409da9c9b0c568c",
+  "CAM_MODE": "none",
+  "CAM_KEEP_FRAC": 1.0,
+  "CAM_STEP_MODE": "all",
+  "CAM_STEP_K": 8,
+  "CAM_STEP_EPS_WEIGHT": false,
+  "CAM_RUNS": [
+    [
+      "cam",
+      "cam",
+      0.3,
+      "all"
+    ],
+    [
+      "random",
+      "random",
+      0.3,
+      "all"
+    ],
+    [
+      "inverted",
+      "inverted",
+      0.3,
+      "all"
+    ],
+    [
+      "base",
+      "none",
+      1.0,
+      "all"
+    ]
+  ],
+  "run_tag": "ts0.95_e0.160_base",
+  "best_config": null,
+  "images_done_main": 500,
+  "images_done_ablation": 0,
+  "flow_model": "SiT-XL/2 256 (paper used GMFlow)",
+  "dataset": "NIPS-2017 dev set",
+  "gpus": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb"
+  ]
+}

@@ -1,0 +1,6 @@
+setting,lpips,psnr,ssim
+cam,0.1114,23.3295,0.7163
+random,0.0755,25.1036,0.7514
+inverted,0.1124,24.0377,0.7232
+base,0.1898,21.599,0.6382
+regeneration only,0.0699,25.4101,0.7595

@@ -1,31 +1,57 @@
 # =========================================================
 # GITHUB SIZE LIMIT SAFEGUARDS (100MB max per file)
 # =========================================================
+# Model weights & checkpoints
 *.ckpt
 *.pt
 *.pth
 *.bin
 *.weights
+*.safetensors
+*.onnx
+*.pb
+*.tflite
 *.h5
+*.hdf5
+
+# Compressed archives
 *.zip
 *.tar
+*.tar.gz
+*.tgz
 *.gz
 *.7z
+*.rar
+*.bz2
+*.xz
+
+# Large binary data arrays & dumps
+*.npy
+*.npz
+*.mat
+*.jsonl
+*.parquet
 
 # =========================================================
-# DATASET MEDIA FILES (Frames, Images, Audio, Videos)
+# DATASET & LARGE DATA DIRECTORIES
 # =========================================================
-# Minor Project UCF101 dataset (200,000+ frames)
-Minor_Project_UCF101/**/*.jpg
-Minor_Project_UCF101/**/*.jpeg
-Minor_Project_UCF101/**/*.png
-Minor_Project_UCF101/**/*.avi
-Minor_Project_UCF101/**/*.mp4
-Minor_Project_UCF101/data/
-Minor_Project_UCF101/ucf101/
-
-# Major Project AVE dataset media
+# Root and nested dataset folders
+dataset/
+datasets/
+**/dataset/
+**/datasets/
+ave_preprocessed_dataset/
 **/ave_preprocessed_dataset/
+sample_videos/
+**/sample_videos/
+outputs_advfm/
+**/outputs_advfm/
+SiT/
+**/SiT/
+kaggle_models_5checkpoints/
+**/kaggle_models_5checkpoints/
+
+# Generic data and checkpoint folders
 **/data/data/
 **/data/audio/
 **/data/frames/
@@ -36,54 +62,106 @@ Minor_Project_UCF101/ucf101/
 **/data/**/*.wav
 **/data/**/*.mp4
 **/models/
-major_env/
+**/ckpt/
+**/checkpoints/
 
-# Keep CSV annotation / list files
+# Minor Project UCF101 dataset (200,000+ frames)
+Minor_Project_UCF101/**/*.jpg
+Minor_Project_UCF101/**/*.jpeg
+Minor_Project_UCF101/**/*.png
+Minor_Project_UCF101/**/*.avi
+Minor_Project_UCF101/**/*.mp4
+Minor_Project_UCF101/data/
+Minor_Project_UCF101/ucf101/
+
+# Large media files (raw videos and raw uncompressed audio)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wav
+*.flac
+
+# Exclude specific files known to exceed GitHub limits
+original_structure_backup.txt
+Minor_Project_UCF101/docs/Dhaval_Panchal_Minor.pdf
+
+# Always preserve annotation / list / config files
 !*.csv
 !**/*.csv
+!*.tsv
+!**/*.tsv
+!*.json
+!**/*.json
+
+# Always preserve documentation & results figures
+!docs/**/*.png
+!docs/**/*.jpg
+!docs/**/*.jpeg
+!doc/**/*.png
+!doc/**/*.jpg
+!doc/**/*.jpeg
+!**/results/**/*.png
+!**/results/**/*.jpg
+
+# =========================================================
+# EXECUTED NOTEBOOKS & SCRATCH BUILDS
+# =========================================================
+**/*_executed.ipynb
+**/*_smoketest.ipynb
+*.nbconvert.ipynb
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# =========================================================
+# CLUSTER & HPC LOGS / OUTPUTS
+# =========================================================
+*.out
+*.err
+slurm-*.out
+slurm-*.err
 
 # =========================================================
 # CACHE, ENVIRONMENTS, AND OS ARTIFACTS
 # =========================================================
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *.class
-.ipynb_checkpoints/
+*.log
 .env
-.venv
+.venv/
 env/
 venv/
-*.log
+major_env/
 
-# Exceeds GitHub 100MB limit
-original_structure_backup.txt
-Minor_Project_UCF101/docs/Dhaval_Panchal_Minor.pdf
+# OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE-specific
+.idea/
+.vscode/
 
 # =========================================================
 # FLOW MATCHING IN LATENT SPACE (LFM) — VinAIResearch/LFM
 # =========================================================
-# Training outputs - large model checkpoints and experiment state
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/saved_info/
-# Generated samples and real-image dumps for FID
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/real_samples/
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/outputs/
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/samples_*/
-# LMDB dataset files (binary, very large)
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/**/*.lmdb
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/**/celeba-lmdb/
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/**/train.lmdb
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/**/validation.lmdb
-# Wandb / accelerate run artifacts
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/wandb/
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/.accelerate/
-# Compiled assets (binary large images/videos)
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/assets/*.gif
-Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/assets/*.mp4
 
-# Adversarial Flow Matching (AdvFM) & Cluster Execution
-SiT/
-outputs_advfm/
-*.safetensors
-*.out
-*.err
-advfm_cluster_executed.ipynb
+# =========================================================
+# GRAPHIFY TOOL ARTIFACTS
+# =========================================================
+graphify-out/
+.graphify_analysis.json
+.graphify_build.json
