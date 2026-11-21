@@ -1,4 +1,4 @@
-﻿# =========================================================
+# =========================================================
 # GITHUB SIZE LIMIT SAFEGUARDS (100MB max per file)
 # =========================================================
 *.ckpt
@@ -79,3 +79,11 @@ Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/.accelerate/
 # Compiled assets (binary large images/videos)
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/assets/*.gif
 Major_Project_Multimodal_AVE/Flow_Matching_in_Latent_Space/assets/*.mp4
+
+# Adversarial Flow Matching (AdvFM) & Cluster Execution
+SiT/
+outputs_advfm/
+*.safetensors
+*.out
+*.err
+advfm_cluster_executed.ipynb
